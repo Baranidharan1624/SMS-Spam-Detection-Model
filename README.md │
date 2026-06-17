@@ -1,0 +1,133 @@
+# Intelligent SMS Spam Detection using Deep Learning and TensorFlow
+
+## Project Overview
+
+This project uses Deep Learning and TensorFlow to classify SMS messages as either Spam or Ham (Not Spam). The model learns patterns from text messages and predicts whether a new incoming message is spam.
+
+## Objective
+
+To build a Deep Learning-based text classification model capable of detecting spam messages with high accuracy.
+
+## Dataset
+
+SMS Spam Collection Dataset
+
+* Total Messages: 5572
+* Ham Messages: 4825
+* Spam Messages: 747
+
+Dataset Features:
+
+* label (ham/spam)
+* message (SMS content)
+
+## Technologies Used
+
+* Python
+* TensorFlow / Keras
+* Pandas
+* NumPy
+* Scikit-learn
+* Matplotlib
+
+## Project Workflow
+
+### 1. Data Preprocessing
+
+* Removed unnecessary columns
+* Renamed columns
+* Converted labels to numerical format
+* Checked missing values
+
+### 2. Tokenization
+
+Text messages were converted into sequences using TensorFlow Tokenizer.
+
+### 3. Padding
+
+Sequences were padded to a fixed length of 100 words.
+
+### 4. Train-Test Split
+
+* Training Data: 80%
+* Testing Data: 20%
+
+### 5. Deep Learning Model
+
+Model Architecture:
+
+* Embedding Layer
+* GlobalAveragePooling1D Layer
+* Dense Layer (ReLU)
+* Output Layer (Sigmoid)
+
+### 6. Model Training
+
+* Optimizer: Adam
+* Loss Function: Binary Crossentropy
+* Epochs: 10
+* Batch Size: 32
+
+## Results
+
+### Test Accuracy
+
+97.04%
+
+### Classification Report
+
+| Metric    | Ham  | Spam |
+| --------- | ---- | ---- |
+| Precision | 0.97 | 1.00 |
+| Recall    | 1.00 | 0.78 |
+| F1-Score  | 0.98 | 0.88 |
+
+### Overall Accuracy
+
+97%
+
+## Confusion Matrix
+
+```text
+[[965   0]
+ [ 33 117]]
+```
+
+## Model Saving
+
+The trained model is saved as:
+
+```text
+models/spam_model.keras
+```
+
+## Running Inference
+
+```python
+from tensorflow.keras.models import load_model
+
+model = load_model("models/spam_model.keras")
+```
+
+## Sample Prediction
+
+Input:
+
+Congratulations! You have won a free prize. Claim now.
+
+Output:
+
+Spam
+
+## Applications
+
+* SMS Spam Detection
+* Email Spam Filtering
+* Fraud Message Detection
+* Customer Communication Filtering
+
+## Author
+
+Baranidharan
+
+Deep Learning Internship Project
